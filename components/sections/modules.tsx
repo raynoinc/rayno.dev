@@ -1,3 +1,4 @@
+import { Bell, Mail, Plug, ScrollText, Search, Star, Store, TrendingUp, type LucideIcon } from "lucide-react";
 import { content } from "@/lib/content";
 import { MaskIcon } from "@/components/ui/mask-icon";
 import { SectionHeader } from "@/components/ui/section-header";
@@ -9,6 +10,18 @@ import {
 } from "@/components/sections/modules-vignettes";
 
 type ModuleItem = (typeof content.modules.items)[number];
+type MoreKey = (typeof content.modules.more)[number]["key"];
+
+const moreIcons: Record<MoreKey, LucideIcon> = {
+  search: Search,
+  seo: TrendingUp,
+  notifications: Bell,
+  ratings: Star,
+  newsletter: Mail,
+  branches: Store,
+  integrations: Plug,
+  systemLog: ScrollText,
+};
 
 function Glow({ strong = false }: { strong?: boolean }) {
   return (
@@ -70,6 +83,30 @@ function HubCard() {
   );
 }
 
+/** Smaller modules, listed without vignettes so the main toolkit stays dominant. */
+function MoreModules() {
+  const { moreTitle, more } = content.modules;
+  return (
+    <div className="rounded-[20px] border border-border bg-surface p-5 lg:p-6">
+      <h3 className="text-base leading-7 font-bold text-text-primary">{moreTitle}</h3>
+      <ul className="mt-5 grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+        {more.map((item) => {
+          const Icon = moreIcons[item.key];
+          return (
+            <li key={item.key} className="flex items-start gap-3">
+              <Icon aria-hidden className="mt-0.5 size-[18px] shrink-0 text-brand-fg" strokeWidth={1.75} />
+              <div className="min-w-0">
+                <h4 className="text-sm leading-5 font-semibold text-text-primary">{item.title}</h4>
+                <p className="mt-1 text-[13px] leading-6 text-text-muted">{item.description}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 function PlusMark() {
   return (
     <span className="relative size-6" aria-hidden>
@@ -110,6 +147,7 @@ export function Modules() {
               <ModuleCard key={item.key} item={item} />
             ))}
           </div>
+          <MoreModules />
           <CtaCard />
         </div>
       </div>

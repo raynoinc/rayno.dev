@@ -46,6 +46,8 @@ export const metadata: Metadata = {
     statusBarStyle: "default",
   },
   other: {
+    // Ownership check for the eNAMAD trust seal; it must stay in the home page's <head>.
+    enamad: "57850009",
     "msapplication-TileColor": "#004de5",
     "msapplication-TileImage": "/mstile-150x150.png",
     "msapplication-config": "/browserconfig.xml",

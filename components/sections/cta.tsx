@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { sendCallRequest } from "@/lib/contact";
 import { content } from "@/lib/content";
 import { normalizeIranianMobile, sanitizePhoneInput } from "@/lib/phone";
 import { cn } from "@/lib/utils";
@@ -30,19 +31,11 @@ export function CTA() {
     // Honeypot: real users never fill this hidden field.
     const website = new FormData(e.currentTarget).get("website");
     setStatus("loading");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone: normalized, website }),
-      });
-      setStatus(res.ok ? "success" : "error");
-      if (res.ok) {
-        setPhone("");
-        setTouched(false);
-      }
-    } catch {
-      setStatus("error");
+    const sent = await sendCallRequest(normalized, website);
+    setStatus(sent ? "success" : "error");
+    if (sent) {
+      setPhone("");
+      setTouched(false);
     }
   }
 

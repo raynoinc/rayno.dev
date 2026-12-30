@@ -166,3 +166,19 @@ This is a private project. Contact the team for contribution guidelines.
 ---
 
 Built with ❤️ by the Rayno team
+
+## Rayno behind this site
+
+Call requests go to Telegram (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`) and, when `NEXT_PUBLIC_RAYNO_API_URL` is set, also to
+the customers list of the Rayno installation at that address. One of the two is enough for the visitor to see "sent".
+
+The site stays on Vercel. The installation runs on its own server under the same domain:
+
+1. In Cloudflare add `A` records for `api`, `dash`, `console` and `storage` to the server, as **DNS only** (grey cloud).
+   Leave `rayno.dev` and `www` as they are.
+2. On the server install with `rayno-install.mjs` (`tools/installer-cli/README.md` in `rayno-platform`):
+   `--brand rayno --domain rayno.dev --profile full --currency IRT`, version 1.5.0 or later, no storefront image.
+3. Finish setup at `https://dash.rayno.dev`.
+4. In Vercel set `NEXT_PUBLIC_RAYNO_API_URL=https://api.rayno.dev` for Production and deploy again; the value is built into
+   the page.
+5. Send a request from the site and look for it under customers.

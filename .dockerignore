@@ -1,0 +1,10 @@
+.git
+.github
+.claude
+.next
+node_modules
+*.tsbuildinfo
+*.log
+.env*
+Dockerfile
+.dockerignore

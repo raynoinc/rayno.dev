@@ -169,16 +169,33 @@ Built with ❤️ by the Rayno team
 
 ## Rayno behind this site
 
-Call requests go to Telegram (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`) and, when `NEXT_PUBLIC_RAYNO_API_URL` is set, also to
-the customers list of the Rayno installation at that address. One of the two is enough for the visitor to see "sent".
+Call requests go to Telegram (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`) and, when `NEXT_PUBLIC_RAYNO_API_URL` is set at build
+time, also to the customers list of the Rayno installation at that address. One of the two is enough for the visitor to see
+"sent". The Docker image is built for `https://api.rayno.dev`.
 
-The site stays on Vercel. The installation runs on its own server under the same domain:
+## Running on our own server
+
+The site and Rayno run together on one server, behind the Caddy of the Rayno installer.
 
 1. In Cloudflare add `A` records for `api`, `dash`, `console` and `storage` to the server, as **DNS only** (grey cloud).
-   Leave `rayno.dev` and `www` as they are.
-2. On the server install with `rayno-install.mjs` (`tools/installer-cli/README.md` in `rayno-platform`):
-   `--brand rayno --domain rayno.dev --profile full --currency IRT`, version 1.5.0 or later, no storefront image.
-3. Finish setup at `https://dash.rayno.dev`.
-4. In Vercel set `NEXT_PUBLIC_RAYNO_API_URL=https://api.rayno.dev` for Production and deploy again; the value is built into
-   the page.
-5. Send a request from the site and look for it under customers.
+   Leave `rayno.dev` and `www` on Vercel for now, and do not touch the `MX` records.
+2. On the server run `docker login ghcr.io` with a read-only token, then:
+
+   ```bash
+   sudo node rayno-install.mjs init --brand rayno --domain rayno.dev --profile full --version 1.5.0 \
+     --currency IRT --storefront-image ghcr.io/raynoinc/rayno.dev:1.0.0
+   ```
+
+3. For the Telegram messages put `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in `/opt/rayno/site.env` (mode 600), add
+   `env_file: site.env` to the `storefront` service in `/opt/rayno/compose.yml`, and run `docker compose up -d` there.
+4. Finish setup at `https://dash.rayno.dev`.
+5. Point `rayno.dev` and `www` to the server too (replace the Vercel records, DNS only). Caddy gets the certificates by itself
+   within minutes; if it does not, run `docker compose restart caddy`.
+6. Send a request from the site and look for it under customers. Remove the project from Vercel only after that.
+
+A new version of the site: build and push the image with a new tag, change the tag in `compose.yml`, `docker compose up -d`.
+
+```bash
+docker build --platform linux/amd64 -t ghcr.io/raynoinc/rayno.dev:<version> .
+docker push ghcr.io/raynoinc/rayno.dev:<version>
+```

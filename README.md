@@ -193,6 +193,23 @@ The site and Rayno run together on one server, behind the Caddy of the Rayno ins
    within minutes; if it does not, run `docker compose restart caddy`.
 6. Send a request from the site and look for it under customers. Remove the project from Vercel only after that.
 
+### When the server already has nginx on ports 80 and 443
+
+Use `deploy/behind-nginx/` (not yet run on a server). Replaces steps 2 and 5 above.
+
+1. Copy `rayno-install.mjs`, `prepare.sh` and `rayno.nginx.conf` to the server, and `sudo docker login ghcr.io`.
+2. Write the files without starting: the `init` command of step 2 plus
+   `--http-port 8080 --https-port 8443 --allow-install-from <your public IP> --no-start`. Without Node 20+ on the
+   server, run it in a container: `docker run --rm -v /opt:/opt -v "$PWD":/w -w /w node:22-alpine node rayno-install.mjs …`
+   (with `--no-start` only; `upgrade` then has to be done by hand: backup, change `RAYNO_VERSION` in `.env`,
+   `docker compose pull && docker compose up -d --wait`).
+3. `sudo sh prepare.sh`, then `cd /opt/rayno && sudo docker compose up -d --wait`.
+4. Install `rayno.nginx.conf` as an nginx site, `sudo nginx -t && sudo systemctl reload nginx`, then
+   `sudo certbot --nginx -d api.rayno.dev -d dash.rayno.dev -d console.rayno.dev -d storage.rayno.dev`.
+5. When moving `rayno.dev` and `www` here, install `rayno-web.nginx.conf` as a second site and run
+   `sudo certbot --nginx -d rayno.dev -d www.rayno.dev`. First remove any older nginx block for these names
+   (`sudo nginx -T` shows where they are; the `default` site may hold one).
+
 A new version of the site: build and push the image with a new tag, change the tag in `compose.yml`, `docker compose up -d`.
 
 ```bash

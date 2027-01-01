@@ -8,8 +8,8 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-bg-alt pt-14 pb-8">
       <div className="container flex flex-col gap-8">
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-start">
               <a href="#hero" aria-label="راینو">
                 <Logo tone="theme" />
@@ -26,9 +26,9 @@ export function Footer() {
                 ))}
               </nav>
             </div>
-            <EnamadSeal />
+            <p className="text-[14px] leading-[26px] text-text-secondary">{footer.description}</p>
           </div>
-          <p className="text-[14px] leading-[26px] text-text-secondary">{footer.description}</p>
+          <EnamadSeal />
         </div>
 
         <div className="flex flex-col items-center gap-3 border-t border-border pt-[22px] sm:flex-row sm:justify-between">

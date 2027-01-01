@@ -20,7 +20,7 @@ export function EnamadSeal() {
       target="_blank"
       rel="noopener"
       referrerPolicy="origin"
-      className="flex h-14 w-28 shrink-0 items-center justify-center overflow-hidden rounded-md"
+      className="flex h-[156px] w-[125px] shrink-0 items-center justify-center overflow-hidden rounded-md"
     >
       {failed ? (
         <span className="rounded-md border border-border px-2 py-1 text-center text-[11px] leading-4 text-text-secondary">

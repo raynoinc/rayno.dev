@@ -182,8 +182,8 @@ The site and Rayno run together on one server, behind the Caddy of the Rayno ins
 2. On the server run `docker login ghcr.io` with a read-only token, then:
 
    ```bash
-   sudo node rayno-install.mjs init --brand rayno --domain rayno.dev --profile full --version 1.5.0 \
-     --currency IRT --storefront-image ghcr.io/raynoinc/rayno.dev:1.0.0
+   sudo node rayno-install.mjs init --brand rayno --domain rayno.dev --profile full --version 1.6.0 \
+     --currency IRT --storefront-image ghcr.io/raynoinc/rayno.dev:1.6.0
    ```
 
 3. For the Telegram messages put `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in `/opt/rayno/site.env` (mode 600), add
